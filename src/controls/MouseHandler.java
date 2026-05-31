@@ -3,19 +3,24 @@ package controls;
 import java.awt.event.*;
 
 public class MouseHandler implements MouseListener, MouseMotionListener, MouseWheelListener {
+
+    // MOUSEBINDS
+    public int mouseX, mouseY;
+    public boolean clicked, pressed;
+
     @Override
     public void mouseClicked(MouseEvent e) {
-
+        clicked = true;
     }
 
     @Override
     public void mousePressed(MouseEvent e) {
-
+        pressed = true;
     }
 
     @Override
     public void mouseReleased(MouseEvent e) {
-
+        pressed = false;
     }
 
     @Override

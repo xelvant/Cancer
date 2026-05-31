@@ -2,6 +2,7 @@ package main;
 
 import controls.KeyHandler;
 import controls.MouseHandler;
+import entity.Player;
 import utility.UImage;
 
 import javax.swing.*;
@@ -25,12 +26,25 @@ public class GamePanel extends JPanel implements Runnable {
     BufferedImage tempScreen;
     Graphics2D g2;
 
+    // ENTITIES
+    public Player player;
+
+    public void setupClass() {
+
+        player = new Player(this, g2);
+    }
+
 
 
     public GamePanel() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setBackground(Color.black);
         this.setDoubleBuffered(true);
+        this.setFocusable(true);
+        this.addKeyListener(key);
+        this.addMouseListener(mouse);
+        this.addMouseMotionListener(mouse);
+        this.addMouseWheelListener(mouse);
     }
 
     public void setupGame() {
@@ -38,7 +52,7 @@ public class GamePanel extends JPanel implements Runnable {
         tempScreen = new BufferedImage(screenWidth, screenHeight, BufferedImage.TYPE_INT_ARGB);
         g2 = (Graphics2D) tempScreen.getGraphics();
 
-
+        setupClass();
     }
 
     public void startThread() {
@@ -73,21 +87,13 @@ public class GamePanel extends JPanel implements Runnable {
     // YOU CAN ADD UPDATES TO THE DRAW ITSELF, BUT IT IS BETTER TO DO IT SEPARATELY
     public void update() {
 
+        player.update();
     }
 
-    int count = 0;
-    int rotation = 0;
     // EVERY DRAW CALL GOES HERE
     public void draw() {
-        UImage uImage = new UImage("office");
-        BufferedImage image = uImage.load("cryotheatre", 100, 100);
 
-        count++;
-        if (count > 1) {
-            rotation++;
-            count = 0;
-        }
-        g2.drawImage(uImage.rotate(image, image.getWidth()/2, image.getHeight()/2, rotation), rotation, 100, null);
+        player.draw();
     }
 
     private void drawOnScreen() {
